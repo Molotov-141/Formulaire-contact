@@ -6,48 +6,73 @@
   <title>Formulaire de contact</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
 
-<div class="form-wrap">
-  <div class="form-header">
-    <h1>Nous contacter</h1>
-    <p>Remplissez le formulaire ci-dessous, nous vous répondrons rapidement.</p>
+<body>
+    <div class="form-header">
+    <h1>Formulaire de contact</h1>
   </div>
+<form>
+<div class="form-wrap">
+
 
   <div class="two-col">
     <div class="field">
-      <label for="pseudo">Pseudo <span class="req">*</span></label>
-      <input type="text" id="pseudo" placeholder="votre_pseudo" autocomplete="username" />
+      <label for="pseudo"><strong>Pseudo </strong><span class="req">*</span></label>
+      <input required  type="text" id="pseudo" placeholder="Votre pseudo"/>
     </div>
     <div class="field">
-      <label for="pwd">Mot de passe <span class="req">*</span></label>
+      <label for="pwd"><strong>Mot de passe </strong><span class="req">*</span></label>
       <div class="pwd-wrap">
-        <input type="password" id="pwd" placeholder="********" autocomplete="current-password" />
-        <button class="pwd-toggle" onclick="togglePwd()" type="button" aria-label="Afficher / masquer le mot de passe">
-          <i class="ti ti-eye" id="pwd-icon"></i>
+        <input required type="password" id="password" placeholder="Votre mot de passe"/>
         </button>
       </div>
     </div>
   </div>
   <div class="field">
-    <label for="email">Email <span class="req">*</span></label>
-    <input type="email" id="email" placeholder="email@example.com" autocomplete="email" />
+    <label for="email"><strong>Email </strong><span class="req">*</span></label>
+    <input required type="email" id="email" placeholder="email@exemple.com"/>
   </div>
 
-  <label for="type de message">Choisissez un le type de message</label>
+  <label for="type de message"><strong>Choisissez le type de message :</strong></label>
 
 <select name="type" id="type-select">
-  <option value="">--Veuillez choisir une option--</option>
   <option value="question">J'ai une question</option>
   <option value="suggestion">J'ai une suggestion</option>
   <option value="problem">J'ai un problème</option>
-
 </select>
+
   <div class="field">
-    <label for="message">Message <span class="req">*</span></label>
-    <textarea id="message" placeholder="Votre message ici..." autocomplete="off"></textarea>
+    <label for="message"><strong>Message </strong><span class="req">*</span></label>
+    <textarea id="message" placeholder="Votre message ici."></textarea>
   </div>
 </script>
-<p>Les champs marqués d'un étoile (*) sont obligatoires</p>
+
+  <legend><strong>Niveau d'urgence *</strong></legend>
+
+  <div>
+    <input type="radio" id="urgent" name="urgence" value="urgent" checked />
+    <label for="urgent">Urgent</label>
+  </div>
+
+  <div>
+    <input type="radio" id="normal" name="urgence" value="normal" />
+    <label for="normal">Normal</label>
+  </div>
+
+  <div>
+    <input type="radio" id="lent" name="urgence" value="lent" />
+    <label for="lent">Lent</label>
+  </div>
+
+
+
+<input required type="checkbox" id="acceptance" name="acceptance" value="yes">
+<label for="pdc"><strong>J'ai lu et j'accepte la <a href="./pdc.html">politique de confidentialité</a>du site</strong></label>
+
+  <button class="button">Envoyer</button>
+
+</form>
+
+ </div>
 </body>
 </html>
