@@ -1,0 +1,219 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f4f4f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  color: #1a1a18;
+}
+
+.form-wrap {
+  width: 100%;
+  max-width: 580px;
+  background: #ffffff;
+  border: 1px solid #e2e0d8;
+  border-radius: 14px;
+  padding: 2.25rem 2.5rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+
+.form-header {
+  margin-bottom: 1.75rem;
+}
+.form-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.form-header p {
+  font-size: 13px;
+  color: #6b6b67;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a5a56;
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+.field label .req {
+  color: #c0392b;
+  margin-left: 2px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1a1a18;
+  background: #fff;
+  border: 1px solid #d4d2ca;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:hover, select:hover, textarea:hover {
+  border-color: #b0aea6;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74,144,217,0.15);
+}
+textarea {
+  resize: vertical;
+  min-height: 115px;
+  line-height: 1.6;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 480px) {
+  .two-col { grid-template-columns: 1fr; }
+  .form-wrap { padding: 1.5rem 1.25rem; }
+}
+
+.pwd-wrap {
+  position: relative;
+}
+.pwd-wrap input {
+  padding-right: 42px;
+}
+.pwd-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  transition: color 0.15s;
+}
+.pwd-toggle:hover { color: #333; }
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border: 1px solid #e2e0d8;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1a1a18;
+  transition: background 0.12s, border-color 0.12s;
+  user-select: none;
+}
+.radio-option:hover {
+  background: #f8f7f4;
+}
+.radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: #4a90d9;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.radio-option.selected {
+  background: #eaf3fb;
+  border-color: #a8ccee;
+  color: #185fa5;
+}
+.radio-option i {
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #eae8e0;
+  margin: 1.5rem 0;
+}
+
+.urgency-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #6b6b67;
+  margin-top: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.badge-high   { background: #fde8e8; color: #991f1f; }
+.badge-medium { background: #fef3d8; color: #7a4a0b; }
+.badge-low    { background: #e8f5e3; color: #275010; }
+
+.submit-btn {
+  width: 100%;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  background: #1a1a18;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.submit-btn:hover  { opacity: 0.85; }
+.submit-btn:active { transform: scale(0.98); }
+
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1a1a18;
+  color: #fff;
+  font-size: 13px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  z-index: 999;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
